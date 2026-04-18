@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PensaLab — Laboratorio de Pensamiento Crítico</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:    #0F2744;
+  --blue:    #1B3A5C;
+  --accent:  #E8742A;
+  --accent2: #F4A261;
+  --teal:    #2EC4B6;
+  --purple:  #7B5EA7;
+  --green:   #2DC653;
+  --red:     #E03131;
+  --amber:   #F59F00;
+  --bg:      #F2F5FA;
+  --card:    #FFFFFF;
+  --border:  #DDE4ED;
+  --muted:   #6B7A90;
+  --text:    #0F1E2E;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+header {
+  background: linear-gradient(135deg, #0F2744 0%, #1B3A5C 60%, #24517A 100%);
+  color: #fff;
+  padding: 1.75rem 1.25rem 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+header::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 220px; height: 220px;
+  background: rgba(232,116,42,.12);
+  border-radius: 50%;
+}
+
+header::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; left: -40px;
+  width: 160px; height: 160px;
+  background: rgba(46,196,182,.08);
+  border-radius: 50%;
+}
+
+.header-inner { position: relative; z-index: 1; }
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 20px;
+  padding: .25rem .85rem;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin-bottom: .75rem;
+  color: var(--accent2);
+}
+
+.brand-logo {
+  font-size: 2.6rem;
+  margin-bottom: .2rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-5px); }
+}
+
+header h1 {
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  margin-bottom: .2rem;
+  line-height: 1.1;
+}
+
+header h1 span { color: var(--accent2); }
+
+header .tagline {
+  font-size: .82rem;
+  opacity: .7;
+  margin-bottom: .2rem;
+}
+
+/* NAV TABS */
+.nav-tabs {
+  display: flex;
+  justify-content: center;
+  gap: .45rem;
+  margin: 1rem 0 0;
+  flex-wrap: wrap;
+}
+
+.nav-tab {
+  background: rgba(255,255,255,.1);
+  color: rgba(255,255,255,.85);
+  border: 1.5px solid rgba(255,255,255,.2);
+  border-radius: 24px;
+  padding: .42rem 1.1rem;
+  font-size: .82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .22s ease;
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+}
+
+.nav-tab:hover, .nav-tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+/* PROGRESS BAR */
+.progress-strip {
+  display: none;
+  background: rgba(0,0,0,.2);
+  height: 5px;
+  margin-top: .85rem;
+  border-radius: 0;
+}
+
+.progress-strip-fill {
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  height: 100%;
+  border-radius: 0;
+  transition: width .4s ease;
+  width: 0%;
+}
+
+.header-meta {
+  display: none;
+  justify-content: center;
+  align-items: center;
+  gap: .75rem;
+  padding: .5rem 0 .65rem;
+  font-size: .8rem;
+}
+
+.prog-label { color: rgba(255,255,255,.7); }
+
+.score-pill {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  font-size: .8rem;
+  padding: .22rem .85rem;
+  border-radius: 20px;
+  animation: pulse-score .4s ease;
+}
+
+@keyframes pulse-score {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+/* ── SECTIONS ── */
+.section { display: none; }
+.section.active { display: block; }
+
+/* ── QUIZ LAYOUT ── */
+.main-layout {
+  display: flex;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+
+/* TIMELINE */
+.timeline-sidebar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 48px;
+  padding-top: .3rem;
+  flex-shrink: 0;
+}
+
+.tl-item { display: flex; flex-direction: column; align-items: center; }
+
+.tl-dot {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  border: 3px solid var(--border);
+  background: var(--card);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .74rem; font-weight: 700; color: var(--muted);
+  transition: all .3s ease; z-index: 1;
+}
+
+.tl-dot.active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 0 5px rgba(232,116,42,.18);
+  animation: ring-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes ring-pulse {
+  0%,100% { box-shadow: 0 0 0 5px rgba(232,116,42,.18); }
+  50%      { box-shadow: 0 0 0 9px rgba(232,116,42,.06); }
+}
+
+.tl-dot.correct   { border-color:#1e8c3a; background:#1e8c3a; color:#fff; }
+.tl-dot.incorrect { border-color:var(--red); background:var(--red); color:#fff; }
+.tl-dot.locked    { border-color:#e0e6f0; background:#f5f8fb; color:#c0c8d4; }
+
+.tl-line { width:3px; height:38px; background:var(--border); transition:background .3s; }
+.tl-line.filled { background: linear-gradient(180deg, var(--accent), var(--teal)); }
+
+/* CARDS */
+.card-area { flex:1; min-width:0; }
+
+.card {
+  background: var(--card);
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  padding: 1.6rem 1.6rem 1.35rem;
+  box-shadow: 0 4px 20px rgba(15,39,68,.07);
+  animation: card-in .3s ease;
+}
+
+@keyframes card-in {
+  from { opacity:0; transform:translateY(8px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.card + .card { margin-top: 1rem; }
+
+/* INTRO CARD */
+.intro-hero {
+  font-size: 3.2rem;
+  text-align: center;
+  margin-bottom: .5rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+.intro-title {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--navy);
+  text-align: center;
+  margin-bottom: .6rem;
+}
+
+.intro-desc {
+  font-size: .92rem;
+  color: var(--muted);
+  line-height: 1.7;
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+.tag-list { display:flex; flex-wrap:wrap; gap:.4rem; justify-content:center; margin-bottom:1.1rem; }
+
+.tag {
+  background: #EEF3FB;
+  color: var(--blue);
+  font-size: .74rem;
+  font-weight: 600;
+  padding: .28rem .75rem;
+  border-radius: 20px;
+  border: 1px solid #D5E0F0;
+}
+
+.stats-row {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 1.35rem;
+}
+
+.stat-box {
+  text-align: center;
+  background: #F5F8FD;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: .6rem 1rem;
+  min-width: 80px;
+}
+
+.stat-box .sv { font-size: 1.3rem; font-weight: 800; color: var(--navy); }
+.stat-box .sl { font-size: .72rem; color: var(--muted); margin-top: 1px; }
+
+/* QUESTION CARD */
+.q-category {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  font-size: .7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--accent);
+  background: rgba(232,116,42,.08);
+  padding: .22rem .75rem;
+  border-radius: 20px;
+  margin-bottom: .85rem;
+}
+
+.q-text {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+.options-list { list-style:none; display:flex; flex-direction:column; gap:.55rem; }
+
+.option-btn {
+  width:100%;
+  text-align:left;
+  padding:.72rem 1rem;
+  border-radius: 11px;
+  border: 2px solid var(--border);
+  background: #FAFBFD;
+  color: var(--text);
+  font-size: .92rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all .18s ease;
+  line-height: 1.5;
+  display: flex;
+  align-items: flex-start;
+  gap: .65rem;
+}
+
+.option-letter {
+  width: 24px; height: 24px; min-width: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .7rem; font-weight: 700; color: var(--muted);
+  margin-top: 1px;
+  transition: all .18s;
+}
+
+.option-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: rgba(232,116,42,.05);
+  transform: translateX(3px);
+}
+
+.option-btn:hover:not(:disabled) .option-letter {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.option-btn.selected-correct {
+  border-color: #1e8c3a;
+  background: #edfbf1;
+  color: #145228;
+  cursor: default;
+  transform: none;
+}
+
+.option-btn.selected-correct .option-letter {
+  background: #1e8c3a;
+  border-color: #1e8c3a;
+  color: #fff;
+}
+
+.option-btn.selected-incorrect {
+  border-color: var(--red);
+  background: #fff0f0;
+  color: #7f0000;
+  cursor: default;
+  transform: none;
+}
+
+.option-btn.selected-incorrect .option-letter {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+
+.option-btn.reveal-correct {
+  border-color: #1e8c3a;
+  background: #edfbf1;
+  color: #145228;
+  cursor: default;
+}
+
+.option-btn.reveal-correct .option-letter {
+  background: #1e8c3a;
+  border-color: #1e8c3a;
+  color: #fff;
+}
+
+.option-btn:disabled { cursor: default; transform: none; }
+
+.feedback-box {
+  margin-top: 1rem;
+  border-radius: 11px;
+  padding: .8rem 1rem .8rem 1.1rem;
+  font-size: .87rem;
+  line-height: 1.6;
+  display: none;
+  animation: card-in .25s ease;
+}
+
+.feedback-box.correct {
+  background: #edfbf1;
+  border-left: 4px solid #1e8c3a;
+  color: #145228;
+  display: block;
+}
+
+.feedback-box.incorrect {
+  background: #fffbeb;
+  border-left: 4px solid var(--amber);
+  color: #5d3a00;
+  display: block;
+}
+
+.btn-next {
+  margin-top: 1.25rem;
+  width: 100%;
+  padding: .82rem;
+  background: linear-gradient(135deg, var(--navy), var(--blue));
+  color: #fff;
+  border: none;
+  border-radius: 11px;
+  font-size: .97rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all .2s;
+  letter-spacing: .015em;
+}
+
+.btn-next:disabled {
+  background: #c8d2de;
+  cursor: not-allowed;
+}
+
+.btn-next:not(:disabled):hover {
+  background: linear-gradient(135deg, #0d2035, #15304e);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(15,39,68,.22);
+}
+
+/* RESULTS */
+.results-card { display:none; }
+.results-card.visible { display:block; }
+
+.result-podium {
+  width: 110px; height: 110px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--navy), var(--blue));
+  color: #fff;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  margin: 0 auto 1.25rem;
+  box-shadow: 0 8px 28px rgba(15,39,68,.22);
+  animation: pop-in .5s cubic-bezier(.175,.885,.32,1.275);
+}
+
+@keyframes pop-in {
+  from { transform: scale(.4); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.result-podium .pts    { font-size: 1.9rem; font-weight: 900; line-height: 1; }
+.result-podium .ptslbl { font-size: .68rem; opacity: .75; margin-top: 2px; }
+
+.result-level { font-size: 1.3rem; font-weight: 800; color: var(--navy); text-align: center; margin-bottom: .5rem; }
+
+.result-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff;
+  font-size: .78rem;
+  font-weight: 700;
+  padding: .28rem 1rem;
+  border-radius: 20px;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+}
+
+.result-desc {
+  font-size: .91rem;
+  color: var(--muted);
+  line-height: 1.65;
+  max-width: 420px;
+  margin: 0 auto 1.5rem;
+  text-align: center;
+}
+
+.result-grid {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.res-stat {
+  text-align: center;
+  background: #F5F8FD;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: .75rem 1.25rem;
+  min-width: 90px;
+}
+
+.res-stat .rv { font-size: 1.6rem; font-weight: 900; color: var(--navy); }
+.res-stat .rl { font-size: .72rem; color: var(--muted); margin-top: 1px; }
+
+/* BUTTONS */
+.btn-accent {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .82rem 2.2rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff;
+  border: none;
+  border-radius: 11px;
+  font-size: .97rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all .2s;
+}
+
+.btn-accent:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(232,116,42,.35);
+}
+
+/* ── CASO SECTION ── */
+.caso-wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin-bottom: 1.25rem;
+}
+
+.section-icon {
+  width: 46px; height: 46px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--teal), #1AA8A0);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(46,196,182,.3);
+}
+
+.section-header h2 { font-size: 1.2rem; font-weight: 800; color: var(--navy); }
+.section-header p  { font-size: .82rem; color: var(--muted); margin-top: .1rem; }
+
+.field-label {
+  display: block;
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: .45rem;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+}
+
+textarea.caso-input {
+  width: 100%;
+  min-height: 130px;
+  padding: .8rem 1rem;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: #FAFBFD;
+  font-size: .94rem;
+  color: var(--text);
+  font-family: inherit;
+  resize: vertical;
+  transition: border-color .2s, background .2s;
+  line-height: 1.6;
+}
+
+textarea.caso-input:focus {
+  outline: none;
+  border-color: var(--teal);
+  background: #fff;
+}
+
+.upload-zone {
+  border: 2px dashed #C5D5E8;
+  border-radius: 12px;
+  background: #F8FBFF;
+  padding: 1.3rem 1rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all .2s;
+  position: relative;
+}
+
+.upload-zone:hover {
+  border-color: var(--teal);
+  background: rgba(46,196,182,.05);
+}
+
+.upload-zone input[type="file"] {
+  position: absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%;
+}
+
+.upload-icon { font-size: 1.8rem; margin-bottom: .4rem; }
+.upload-text { font-size: .86rem; color: var(--muted); }
+.upload-text strong { color: var(--navy); }
+
+.file-preview { margin-top: .75rem; display:flex; flex-wrap:wrap; gap:.5rem; }
+
+.file-chip {
+  display: flex; align-items: center; gap: .4rem;
+  background: #EEF5FF; border: 1px solid #C5D5E8;
+  border-radius: 20px; padding: .25rem .8rem;
+  font-size: .78rem; color: var(--blue); font-weight: 600;
+}
+
+.file-chip button {
+  background: none; border: none; cursor: pointer;
+  color: var(--red); font-size: .9rem; padding: 0; line-height: 1;
+}
+
+.img-thumb {
+  width: 62px; height: 62px; object-fit: cover;
+  border-radius: 10px; border: 2px solid var(--border);
+}
+
+.btn-analyze {
+  width: 100%; padding: .88rem;
+  background: linear-gradient(135deg, #1AA8A0, var(--teal));
+  color: #fff;
+  border: none; border-radius: 12px;
+  font-size: 1rem; font-weight: 700; font-family: inherit;
+  cursor: pointer; transition: all .2s;
+  margin-top: 1.25rem;
+  display: flex; align-items: center; justify-content: center; gap: .5rem;
+}
+
+.btn-analyze:disabled { background: #b0bec5; cursor: not-allowed; }
+.btn-analyze:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(46,196,182,.35);
+}
+
+/* LOADING */
+.loading-box { display:none; text-align:center; padding:2.5rem 1rem; }
+
+.dots-loader {
+  display: flex; gap: .45rem; justify-content: center; margin-bottom: 1rem;
+}
+
+.dots-loader span {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--teal);
+  animation: dot-bounce .7s ease-in-out infinite;
+}
+
+.dots-loader span:nth-child(2) { animation-delay: .15s; background: var(--accent); }
+.dots-loader span:nth-child(3) { animation-delay: .3s;  background: var(--purple); }
+
+@keyframes dot-bounce {
+  0%,80%,100% { transform: scale(.7); opacity:.5; }
+  40%          { transform: scale(1.1); opacity:1; }
+}
+
+.loading-box p { color: var(--muted); font-size: .92rem; }
+
+/* OUTPUT */
+.questions-output { display:none; }
+
+.output-header {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: .5rem;
+  margin-bottom: 1rem;
+}
+
+.output-header h3 {
+  font-size: 1rem; font-weight: 800; color: var(--navy);
+  display: flex; align-items: center; gap: .4rem;
+}
+
+.btn-small {
+  padding: .32rem .9rem;
+  background: #EEF3FB;
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  font-size: .76rem; font-weight: 700; color: var(--blue); font-family: inherit;
+  cursor: pointer; transition: background .2s;
+}
+
+.btn-small:hover { background: #DDE9F8; }
+
+.question-item {
+  background: #FAFBFD;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem 1.15rem;
+  margin-bottom: .65rem;
+  transition: border-color .2s, transform .2s;
+  animation: card-in .25s ease both;
+}
+
+.question-item:hover { border-color: var(--teal); transform: translateX(3px); }
+
+.question-item .q-num {
+  font-size: .68rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .08em; color: var(--teal); margin-bottom: .3rem;
+}
+
+.question-item .q-body {
+  font-size: .94rem; color: var(--text); line-height: 1.6; font-weight: 500;
+}
+
+.question-item .q-element {
+  margin-top: .55rem;
+  font-size: .75rem; color: var(--muted);
+  background: #EEF3FB; border-radius: 6px;
+  padding: .2rem .65rem; display: inline-flex; align-items: center; gap: .3rem;
+}
+
+.error-box {
+  background: #fff0f0; border-left: 4px solid var(--red);
+  border-radius: 11px; padding: .85rem 1rem;
+  font-size: .89rem; color: #7f0000; display:none; margin-top:.75rem;
+  animation: card-in .2s ease;
+}
+
+.divider { border:none; border-top:1px solid var(--border); margin:1.25rem 0; }
+
+footer {
+  text-align: center; padding: 1.5rem;
+  font-size: .76rem; color: #9BAAB8;
+  border-top: 1px solid var(--border); margin-top: 1rem;
+}
+
+/* RESPONSIVE */
+@media (max-width:600px) {
+  header h1 { font-size: 1.5rem; }
+  .main-layout { gap:.65rem; padding:1rem .5rem 3rem; }
+  .card { padding:1.1rem 1rem; }
+  .tl-dot { width:28px; height:28px; font-size:.68rem; }
+  .tl-line { height:32px; }
+  .caso-wrap { padding:1rem .5rem 3rem; }
+  .stats-row { gap:.75rem; }
+  .stat-box { padding:.5rem .75rem; min-width:68px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header>
+  <div class="header-inner">
+    <div class="brand-badge">🎓 Herramienta educativa</div>
+    <div class="brand-logo">🧠</div>
+    <h1>Pensa<span>Lab</span></h1>
+    <p class="tagline">Laboratorio de Pensamiento Crítico · Paul &amp; Elder</p>
+
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="showSection('quiz')">🎯 Simulador</button>
+      <button class="nav-tab" onclick="showSection('caso')">🔬 Analizador de casos</button>
+    </div>
+  </div>
+
+  <div class="progress-strip" id="progressStrip">
+    <div class="progress-strip-fill" id="progressFill"></div>
+  </div>
+
+  <div class="header-meta" id="headerMeta">
+    <span class="prog-label" id="progressLabel">Pregunta 1 de 8</span>
+    <span class="score-pill" id="scoreBadge">0 / 80 pts</span>
+  </div>
+</header>
+
+<!-- ══ SIMULADOR ══ -->
+<div id="section-quiz" class="section active">
+  <div class="main-layout">
+    <div class="timeline-sidebar" id="timelineSidebar" style="display:none;"></div>
+
+    <div class="card-area">
+
+      <!-- INTRO -->
+      <div class="card" id="introCard">
+        <div class="intro-hero">🧪</div>
+        <div class="intro-title">¿Cómo piensas realmente?</div>
+        <p class="intro-desc">
+          Este simulador no mide memoria: mide razonamiento. Cada respuesta incorrecta
+          activa una explicación directa basada en la Mini-Guía de Paul y Elder.
+          ¿Estás listo para ser cuestionado?
+        </p>
+        <div class="tag-list">
+          <span class="tag">💡 Elementos del pensamiento</span>
+          <span class="tag">📐 Estándares intelectuales</span>
+          <span class="tag">🪞 Pensamiento egocéntrico</span>
+          <span class="tag">🏆 Virtudes intelectuales</span>
+          <span class="tag">📈 Niveles del pensador</span>
+        </div>
+        <div class="stats-row">
+          <div class="stat-box"><div class="sv">8</div><div class="sl">Preguntas</div></div>
+          <div class="stat-box"><div class="sv">10</div><div class="sl">Pts c/u</div></div>
+          <div class="stat-box"><div class="sv">80</div><div class="sl">Pts máx</div></div>
+          <div class="stat-box"><div class="sv">6</div><div class="sl">Niveles</div></div>
+        </div>
+        <div style="text-align:center;">
+          <button class="btn-accent" onclick="startQuiz()">🚀 Comenzar simulador</button>
+        </div>
+      </div>
+
+      <!-- PREGUNTA -->
+      <div class="card" id="questionCard" style="display:none;">
+        <div class="q-category" id="qCategory"></div>
+        <div class="q-text" id="qText"></div>
+        <ul class="options-list" id="optionsList"></ul>
+        <div class="feedback-box" id="feedbackBox"></div>
+        <button class="btn-next" id="btnNext" disabled onclick="nextQuestion()">Siguiente pregunta →</button>
+      </div>
+
+      <!-- RESULTADOS -->
+      <div class="card results-card" id="resultsCard" style="text-align:center;">
+        <div class="result-podium">
+          <span class="pts" id="resScore">0</span>
+          <span class="ptslbl">de 80 pts</span>
+        </div>
+        <div class="result-level" id="resLevel"></div>
+        <div style="margin-bottom:1rem;">
+          <span class="result-badge" id="resBadge"></span>
+        </div>
+        <div class="result-desc" id="resDesc"></div>
+        <div class="result-grid">
+          <div class="res-stat"><div class="rv" id="resCorrect">0</div><div class="rl">✅ Correctas</div></div>
+          <div class="res-stat"><div class="rv" id="resIncorrect">0</div><div class="rl">❌ Incorrectas</div></div>
+          <div class="res-stat"><div class="rv" id="resPct">0%</div><div class="rl">🎯 Precisión</div></div>
+        </div>
+        <button class="btn-accent" onclick="restartQuiz()">↺ Volver al inicio</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══ ANALIZADOR ══ -->
+<div id="section-caso" class="section">
+  <div class="caso-wrap">
+
+    <div class="card">
+      <div class="section-header">
+        <div class="section-icon">🔬</div>
+        <div>
+          <h2>Analizador de casos</h2>
+          <p>Describe tu proyecto o situación y recibe preguntas críticas personalizadas</p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <label class="field-label" for="casoText">📝 Describe tu caso o proyecto</label>
+      <textarea class="caso-input" id="casoText"
+        placeholder="Ej: Estoy desarrollando una campaña de marketing para lanzar un nuevo producto en un mercado competitivo. El equipo no está alineado en los mensajes clave y tenemos dudas sobre el público objetivo..."></textarea>
+
+      <div class="divider"></div>
+
+      <label class="field-label">📎 Adjuntar documento o imagen (opcional)</label>
+      <div class="upload-zone" id="uploadZone">
+        <input type="file" id="fileInput" accept="image/*,.pdf,.txt,.doc,.docx"
+          onchange="handleFileChange(event)" multiple>
+        <div class="upload-icon">☁️</div>
+        <div class="upload-text">
+          <strong>Haz clic o arrastra aquí</strong><br>
+          Imágenes, PDF, TXT · Máx. 5 MB por archivo
+        </div>
+      </div>
+
+      <div class="file-preview" id="filePreview"></div>
+      <div class="error-box" id="errorBox"></div>
+
+      <button class="btn-analyze" id="btnAnalyze" onclick="analyzeCase()">
+        🔍 Generar preguntas de pensamiento crítico
+      </button>
+    </div>
+
+    <!-- LOADING -->
+    <div class="loading-box" id="loadingBox">
+      <div class="dots-loader"><span></span><span></span><span></span></div>
+      <p>Analizando tu caso con los principios de la Mini-Guía…</p>
+    </div>
+
+    <!-- OUTPUT -->
+    <div class="questions-output card" id="questionsOutput" style="margin-top:1rem;">
+      <div class="output-header">
+        <h3>💬 Preguntas para mejorar tu caso</h3>
+        <button class="btn-small" onclick="copyQuestions()">📋 Copiar todo</button>
+      </div>
+      <div id="questionsList"></div>
+      <div class="divider"></div>
+      <div style="text-align:center;">
+        <button class="btn-accent" onclick="resetAnalyzer()">↺ Analizar otro caso</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>Creado con IA como herramienta de apoyo educativo · Mini-Guía de Paul &amp; Elder, Fundación para el Pensamiento Crítico 2003</footer>
+
+<script>
+/* ── NAV ── */
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('section-' + id).classList.add('active');
+  document.querySelectorAll('.nav-tab')[id === 'quiz' ? 0 : 1].classList.add('active');
+  if (id !== 'quiz') {
+    document.getElementById('progressStrip').style.display = 'none';
+    document.getElementById('headerMeta').style.display = 'none';
+  }
+}
+
+/* ── QUIZ DATA ── */
+const LETTERS = ['A','B','C','D'];
+
+const QUESTIONS_BANK = [
+  {
+    category: "💡 Elementos del pensamiento",
+    text: "¿Cuáles son los ocho elementos del pensamiento según la Mini-Guía de Paul y Elder?",
+    options: [
+      { text: "Propósito, pregunta, información, supuestos, conceptos, inferencias, puntos de vista e implicaciones.", correct: true },
+      { text: "Claridad, exactitud, precisión, relevancia, profundidad, amplitud, lógica e importancia.", correct: false, reason: "Esos son los Estándares Intelectuales Universales, no los elementos del pensamiento. Los elementos incluyen propósito, pregunta, información, supuestos, conceptos, inferencias, puntos de vista e implicaciones." },
+      { text: "Humildad, entereza, empatía, autonomía, integridad, perseverancia, confianza e imparcialidad.", correct: false, reason: "Esas son las características o virtudes intelectuales, no los elementos del pensamiento." },
+      { text: "Datos, hechos, opiniones, argumentos, conclusiones, hipótesis, teorías y leyes.", correct: false, reason: "La Mini-Guía define elementos específicos: propósito, pregunta, información, supuestos, conceptos, inferencias, puntos de vista e implicaciones." }
+    ]
+  },
+  {
+    category: "💡 Elementos del pensamiento",
+    text: "Según la lista de cotejo para razonar, ¿qué debe hacer el pensador con respecto a los SUPUESTOS?",
+    options: [
+      { text: "Identificar claramente los supuestos y determinar si son justificables, además de considerar cómo dan forma a su punto de vista.", correct: true },
+      { text: "Ignorar los supuestos y centrarse únicamente en los datos verificables.", correct: false, reason: "La Mini-Guía indica que todo razonamiento se fundamenta en supuestos y es esencial identificarlos y evaluarlos." },
+      { text: "Aceptar los supuestos del grupo social como verdaderos sin cuestionarlos.", correct: false, reason: "Eso describe el sociocentrismo innato, una forma de pensamiento egocéntrico que la Mini-Guía señala como un problema." },
+      { text: "Reemplazar los supuestos por datos cuantitativos siempre que sea posible.", correct: false, reason: "La Mini-Guía no propone eliminar supuestos sino identificarlos, evaluarlos y considerar cómo determinan el punto de vista." }
+    ]
+  },
+  {
+    category: "📐 Estándares intelectuales",
+    text: "Un estudiante argumenta que se debe considerar el esfuerzo al calcular la calificación. Según la Mini-Guía, ¿qué estándar podría estar ausente?",
+    options: [
+      { text: "Relevancia, porque el esfuerzo muchas veces no está directamente relacionado con la calidad del aprendizaje.", correct: true },
+      { text: "Claridad, porque el argumento no está expresado con suficiente detalle.", correct: false, reason: "La Mini-Guía usa este ejemplo para ilustrar la falta de relevancia, no de claridad. El esfuerzo puede no tener relación con la calidad del aprendizaje." },
+      { text: "Exactitud, porque no se pueden verificar los datos del esfuerzo.", correct: false, reason: "La Mini-Guía usa este caso como ejemplo del estándar de relevancia, no de exactitud." },
+      { text: "Lógica, porque las ideas del argumento se contradicen entre sí.", correct: false, reason: "No hay contradicción interna. El problema es que el esfuerzo puede ser irrelevante si no incide en la calidad del aprendizaje." }
+    ]
+  },
+  {
+    category: "📐 Estándares intelectuales",
+    text: "La frase 'Diga no a las drogas', según la Mini-Guía, es clara, precisa, exacta y relevante. ¿Qué estándar le falta?",
+    options: [
+      { text: "Profundidad, porque trata un problema extremadamente complejo de forma superficial sin atender sus complejidades.", correct: true },
+      { text: "Amplitud, porque solo considera el punto de vista de los adultos y no el de los jóvenes.", correct: false, reason: "La Mini-Guía usa este ejemplo para ilustrar la falta de profundidad, no de amplitud." },
+      { text: "Lógica, porque la frase es una orden y no un argumento razonado.", correct: false, reason: "La Mini-Guía no cuestiona su lógica. La señala como ejemplo de falta de profundidad." },
+      { text: "Exactitud, porque no se puede comprobar que decir 'no' a las drogas sea siempre posible.", correct: false, reason: "La Mini-Guía afirma que esta frase es exacta. Lo que le falta es profundidad." }
+    ]
+  },
+  {
+    category: "🪞 Pensamiento egocéntrico",
+    text: "Una persona dice: 'Esto es verdad porque siempre lo he creído así y no tengo razones para cambiar'. Según la Mini-Guía, ¿qué tipo de estándar psicológico egocéntrico refleja?",
+    options: [
+      { text: "Auto-validación innata: un fuerte deseo de mantener creencias antiguas aunque nunca se haya evaluado su justificación.", correct: true },
+      { text: "Egoísmo innato: creer en lo que conviene para obtener más poder o ventajas personales.", correct: false, reason: "El egoísmo innato implica aferrarse a creencias por beneficio. La actitud descrita corresponde a la auto-validación innata." },
+      { text: "Sociocentrismo innato: asumir que las creencias del grupo propio son verdaderas sin cuestionarlas.", correct: false, reason: "El sociocentrismo refiere a creencias del grupo. La actitud descrita corresponde a la auto-validación innata." },
+      { text: "Cumplimiento de deseos innatos: creer en lo que se siente bien aunque no haya evidencia.", correct: false, reason: "El cumplimiento de deseos se basa en lo que 'se siente bien'. Mantener creencias por antigüedad corresponde a la auto-validación innata." }
+    ]
+  },
+  {
+    category: "🏆 Virtudes intelectuales",
+    text: "¿Cuál de estas descripciones corresponde a la HUMILDAD intelectual según la Mini-Guía?",
+    options: [
+      { text: "Reconocer los límites del propio conocimiento y evitar pretender saber más de lo que realmente se sabe, sin que implique sumisión ni debilidad.", correct: true },
+      { text: "Enfrentar con valentía ideas peligrosas o absurdas que podrían estar justificadas racionalmente.", correct: false, reason: "Esa es la entereza intelectual. La humildad intelectual implica reconocer los límites del propio conocimiento." },
+      { text: "Ponerse en el lugar del otro para construir con precisión sus puntos de vista y razonamiento.", correct: false, reason: "Eso describe la empatía intelectual. La humildad se refiere al reconocimiento de los límites del propio saber." },
+      { text: "Someter las propias creencias al análisis racional y cuestionar cuando la razón lo indica.", correct: false, reason: "Eso corresponde a la autonomía intelectual, no a la humildad." }
+    ]
+  },
+  {
+    category: "🏆 Virtudes intelectuales",
+    text: "Según la Mini-Guía, la INTEGRIDAD intelectual implica:",
+    options: [
+      { text: "Ser honesto en el pensamiento, aplicar los mismos estándares que se exigen a otros y admitir con humildad las inconsistencias propias.", correct: true },
+      { text: "Confiar en que la razón y la evidencia guiarán a la humanidad a mejores conclusiones.", correct: false, reason: "Eso describe la confianza en la razón. La integridad intelectual es sobre la coherencia entre lo que se exige a otros y lo que uno practica." },
+      { text: "Perseverar ante dificultades y obstáculos para alcanzar una comprensión más profunda.", correct: false, reason: "Esa es la perseverancia intelectual, no la integridad." },
+      { text: "Tratar todos los puntos de vista por igual, sin importar los intereses personales.", correct: false, reason: "Eso es la imparcialidad. La integridad intelectual es la coherencia entre los estándares propios y los que se exigen a los demás." }
+    ]
+  },
+  {
+    category: "📈 Niveles del pensador",
+    text: "¿Cuál es el orden correcto de los seis niveles de desarrollo del pensamiento crítico según la Mini-Guía, del menos al más desarrollado?",
+    options: [
+      { text: "Irreflexivo → retado → principiante → practicante → avanzado → maestro.", correct: true },
+      { text: "Principiante → retado → irreflexivo → practicante → avanzado → maestro.", correct: false, reason: "El orden correcto comienza con el pensador irreflexivo (quien no es consciente de problemas en su pensamiento) y avanza hasta el maestro." },
+      { text: "Retado → irreflexivo → principiante → avanzado → practicante → maestro.", correct: false, reason: "El pensador retado viene después del irreflexivo, no antes. El orden es: irreflexivo, retado, principiante, practicante, avanzado, maestro." },
+      { text: "Irreflexivo → principiante → retado → practicante → maestro → avanzado.", correct: false, reason: "El pensador retado precede al principiante. El orden correcto: irreflexivo, retado, principiante, practicante, avanzado, maestro." }
+    ]
+  }
+];
+
+const LEVELS = [
+  { min:0,  max:10, label:"Pensador irreflexivo", badge:"⚪ Nivel 1", desc:"Aún no estás consciente de los problemas en tu pensamiento. Todos comenzamos aquí: el pensamiento es arbitrario y sin autocorrección. Este es el punto de partida, no el final del camino." },
+  { min:20, max:30, label:"Pensador retado",      badge:"🟡 Nivel 2", desc:"Te enfrentas con problemas en tu pensamiento, pero aún no los resuelves sistemáticamente. Reconocer las dificultades es un paso fundamental hacia la mejora." },
+  { min:40, max:40, label:"Pensador principiante",badge:"🟠 Nivel 3", desc:"Tratas de mejorar, pero aún sin práctica regular. La Mini-Guía destaca que la excelencia en el pensamiento debe ejercitarse de forma sistemática." },
+  { min:50, max:60, label:"Pensador practicante", badge:"🔵 Nivel 4", desc:"Reconoces la necesidad de práctica regular y comienzas a aplicar los estándares intelectuales en tu razonamiento cotidiano. Vas por buen camino." },
+  { min:70, max:70, label:"Pensador avanzado",    badge:"🟢 Nivel 5", desc:"Avanzas según sigues practicando. Aplicas con consistencia los elementos del pensamiento y los estándares intelectuales. El rigor es ya parte de tu proceso." },
+  { min:80, max:80, label:"Pensador maestro",     badge:"🏆 Nivel 6", desc:"Los buenos hábitos de pensamiento se vuelven parte de tu naturaleza. Logras el ideal de la Mini-Guía: pensamiento auto-dirigido, auto-disciplinado, autoregulado y auto-corregido." }
+];
+
+let questions=[], current=0, score=0, correct=0, incorrect=0, answered=false;
+
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function startQuiz(){
+  questions=shuffle(QUESTIONS_BANK).map(q=>({...q,shuffledOptions:shuffle(q.options)}));
+  current=0;score=0;correct=0;incorrect=0;
+  document.getElementById('introCard').style.display='none';
+  document.getElementById('resultsCard').className='card results-card';
+  document.getElementById('questionCard').style.display='block';
+  document.getElementById('timelineSidebar').style.display='flex';
+  document.getElementById('progressStrip').style.display='block';
+  document.getElementById('headerMeta').style.display='flex';
+  renderTimeline();renderQuestion();
+}
+
+function renderTimeline(){
+  const sb=document.getElementById('timelineSidebar');sb.innerHTML='';
+  questions.forEach((_,i)=>{
+    const item=document.createElement('div');item.className='tl-item';
+    const dot=document.createElement('div');dot.id='tldot-'+i;dot.textContent=i+1;
+    dot.className='tl-dot '+(i<current?'correct':i===current?'active':'locked');
+    item.appendChild(dot);
+    if(i<questions.length-1){const line=document.createElement('div');line.className='tl-line'+(i<current?' filled':'');line.id='tlline-'+i;item.appendChild(line);}
+    sb.appendChild(item);
+  });
+}
+
+function updateTimelineDot(index,status){
+  const dot=document.getElementById('tldot-'+index);if(!dot)return;
+  dot.className='tl-dot '+status;
+  dot.textContent=status==='correct'?'✓':(status==='incorrect'?'✗':(index+1));
+  const line=document.getElementById('tlline-'+index);if(line)line.classList.add('filled');
+  const next=document.getElementById('tldot-'+(index+1));if(next)next.className='tl-dot active';
+}
+
+function renderQuestion(){
+  answered=false;
+  const q=questions[current];
+  document.getElementById('qCategory').textContent=q.category;
+  document.getElementById('qText').textContent=q.text;
+  const list=document.getElementById('optionsList');list.innerHTML='';
+  q.shuffledOptions.forEach((opt,i)=>{
+    const li=document.createElement('li');
+    const btn=document.createElement('button');btn.className='option-btn';
+    btn.innerHTML='<span class="option-letter">'+LETTERS[i]+'</span><span>'+opt.text+'</span>';
+    btn.onclick=()=>selectAnswer(i,opt);
+    li.appendChild(btn);list.appendChild(li);
+  });
+  const fb=document.getElementById('feedbackBox');fb.className='feedback-box';fb.textContent='';
+  const btnNext=document.getElementById('btnNext');btnNext.disabled=true;
+  btnNext.textContent=current===questions.length-1?'Ver resultados →':'Siguiente pregunta →';
+  updateProgress();
+}
+
+function selectAnswer(idx,opt){
+  if(answered)return;answered=true;
+  const btns=document.querySelectorAll('.option-btn');btns.forEach(b=>b.disabled=true);
+  const fb=document.getElementById('feedbackBox');
+  if(opt.correct){
+    btns[idx].className='option-btn selected-correct';
+    const ltr=btns[idx].querySelector('.option-letter');if(ltr)ltr.textContent='✓';
+    fb.className='feedback-box correct';fb.textContent='✅ ¡Correcto! Respuesta acertada según la Mini-Guía.';
+    score+=10;correct++;updateTimelineDot(current,'correct');
+  } else {
+    btns[idx].className='option-btn selected-incorrect';
+    const ltr=btns[idx].querySelector('.option-letter');if(ltr)ltr.textContent='✗';
+    fb.className='feedback-box incorrect';fb.textContent='⚠️ Incorrecto. '+(opt.reason||'');
+    incorrect++;
+    questions[current].shuffledOptions.forEach((o,i)=>{if(o.correct){btns[i].className='option-btn reveal-correct';const l=btns[i].querySelector('.option-letter');if(l)l.textContent='✓';}});
+    updateTimelineDot(current,'incorrect');
+  }
+  document.getElementById('btnNext').disabled=false;
+  const badge=document.getElementById('scoreBadge');badge.textContent=score+' / 80 pts';badge.style.animation='none';requestAnimationFrame(()=>{badge.style.animation='pulse-score .4s ease';});
+}
+
+function nextQuestion(){current++;if(current>=questions.length)showResults();else renderQuestion();}
+
+function updateProgress(){
+  const pct=Math.round((current/questions.length)*100);
+  document.getElementById('progressFill').style.width=pct+'%';
+  document.getElementById('progressLabel').textContent='Pregunta '+(current+1)+' de '+questions.length;
+  document.getElementById('scoreBadge').textContent=score+' / 80 pts';
+}
+
+function getLevel(pts){
+  for(const l of LEVELS)if(pts>=l.min&&pts<=l.max)return l;
+  let best=LEVELS[0],diff=999;
+  LEVELS.forEach(l=>{const d=Math.abs(pts-l.min);if(d<diff){diff=d;best=l;}});
+  return best;
+}
+
+function showResults(){
+  document.getElementById('questionCard').style.display='none';
+  document.getElementById('timelineSidebar').style.display='none';
+  document.getElementById('progressStrip').style.display='none';
+  document.getElementById('headerMeta').style.display='none';
+  const rc=document.getElementById('resultsCard');rc.className='card results-card visible';
+  const level=getLevel(score);
+  document.getElementById('resScore').textContent=score;
+  document.getElementById('resLevel').textContent=level.label;
+  document.getElementById('resBadge').textContent=level.badge;
+  document.getElementById('resDesc').textContent=level.desc;
+  document.getElementById('resCorrect').textContent=correct;
+  document.getElementById('resIncorrect').textContent=incorrect;
+  document.getElementById('resPct').textContent=Math.round((correct/questions.length)*100)+'%';
+}
+
+function restartQuiz(){
+  score=0;correct=0;incorrect=0;current=0;
+  document.getElementById('resultsCard').className='card results-card';
+  document.getElementById('introCard').style.display='block';
+  document.getElementById('timelineSidebar').style.display='none';
+  document.getElementById('progressStrip').style.display='none';
+  document.getElementById('headerMeta').style.display='none';
+  document.getElementById('progressFill').style.width='0%';
+  document.getElementById('scoreBadge').textContent='0 / 80 pts';
+}
+
+/* ── ANALIZADOR ── */
+let attachedFiles=[];
+
+function handleFileChange(event){
+  const files=Array.from(event.target.files);const MAX=5*1024*1024;
+  const eb=document.getElementById('errorBox');eb.style.display='none';
+  files.forEach(file=>{
+    if(file.size>MAX){showError('El archivo "'+file.name+'" supera los 5 MB permitidos.');return;}
+    const reader=new FileReader();
+    reader.onload=function(e){
+      const dataUrl=e.target.result;const base64=dataUrl.split(',')[1];
+      attachedFiles.push({name:file.name,type:file.type,base64,dataUrl});
+      renderFilePreviews();
+    };
+    reader.readAsDataURL(file);
+  });
+  event.target.value='';
+}
+
+function renderFilePreviews(){
+  const preview=document.getElementById('filePreview');preview.innerHTML='';
+  attachedFiles.forEach((f,idx)=>{
+    if(f.type.startsWith('image/')){const img=document.createElement('img');img.src=f.dataUrl;img.className='img-thumb';img.title=f.name;preview.appendChild(img);}
+    const chip=document.createElement('div');chip.className='file-chip';
+    chip.innerHTML=(f.type.startsWith('image/')?'🖼 ':'📄 ')+f.name.substring(0,26)+(f.name.length>26?'…':'')+' <button onclick="removeFile('+idx+')" title="Eliminar">✕</button>';
+    preview.appendChild(chip);
+  });
+}
+
+function removeFile(idx){attachedFiles.splice(idx,1);renderFilePreviews();}
+
+function showError(msg){const box=document.getElementById('errorBox');box.textContent=msg;box.style.display='block';}
+
+async function analyzeCase(){
+  const casoText=document.getElementById('casoText').value.trim();
+  const eb=document.getElementById('errorBox');eb.style.display='none';
+  if(!casoText&&attachedFiles.length===0){showError('Por favor describe tu caso o adjunta un archivo antes de continuar.');return;}
+  if(casoText.length<20&&attachedFiles.length===0){showError('La descripción es muy breve. Agrega más detalle para obtener preguntas útiles.');return;}
+  document.getElementById('btnAnalyze').disabled=true;
+  document.getElementById('loadingBox').style.display='block';
+  document.getElementById('questionsOutput').style.display='none';
+  const contentParts=[];
+  const imageFiles=attachedFiles.filter(f=>f.type.startsWith('image/'));
+  imageFiles.forEach(f=>{contentParts.push({type:'image',source:{type:'base64',media_type:f.type,data:f.base64}});});
+  const textFiles=attachedFiles.filter(f=>!f.type.startsWith('image/'));
+  let extraText='';
+  if(textFiles.length>0)extraText='\n\nArchivos adjuntos: '+textFiles.map(f=>f.name).join(', ');
+  const prompt=`Eres un experto en pensamiento crítico basado en la Mini-Guía de Richard Paul y Linda Elder (Fundación para el Pensamiento Crítico, 2003).
+
+El usuario te presenta el siguiente caso práctico o proyecto:
+
+"""
+${casoText}${extraText}
+"""
+
+${imageFiles.length>0?'También se adjuntan imágenes relacionadas al caso.':''}
+
+Tu tarea es generar exactamente 10 preguntas de pensamiento crítico poderosas, específicas y directamente aplicables a este caso. Las preguntas deben:
+
+1. Estar basadas ÚNICAMENTE en los elementos, estándares y virtudes de la Mini-Guía de Paul y Elder.
+2. Cuestionar, refutar o problematizar el caso para ayudar a mejorarlo.
+3. Cubrir distintos elementos: propósito, supuestos, información, inferencias, puntos de vista, implicaciones, conceptos, estándares intelectuales (claridad, exactitud, relevancia, profundidad, amplitud, lógica).
+4. Ser preguntas que INCOMODEN constructivamente: deben hacer pensar, no validar.
+
+Responde ÚNICAMENTE con un JSON válido, sin texto adicional, sin backticks, con este formato exacto:
+{"preguntas":[{"numero":1,"pregunta":"texto de la pregunta","elemento":"nombre del elemento o estándar de la Mini-Guía"}]}`;
+  contentParts.push({type:'text',text:prompt});
+  try {
+    const response=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:contentParts}]})
+    });
+    if(!response.ok){const err=await response.json().catch(()=>({}));throw new Error(err.error?.message||'Error al conectar con el servicio de IA.');}
+    const data=await response.json();
+    const rawText=(data.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('');
+    const cleaned=rawText.replace(/```json|```/g,'').trim();
+    const parsed=JSON.parse(cleaned);
+    if(!parsed.preguntas||!Array.isArray(parsed.preguntas))throw new Error('La respuesta no tiene el formato esperado.');
+    renderQuestions(parsed.preguntas);
+  } catch(err){
+    showError('Ocurrió un error: '+err.message);
+    document.getElementById('btnAnalyze').disabled=false;
+  } finally {
+    document.getElementById('loadingBox').style.display='none';
+  }
+}
+
+function renderQuestions(preguntas){
+  const list=document.getElementById('questionsList');list.innerHTML='';
+  preguntas.forEach((p,i)=>{
+    const item=document.createElement('div');item.className='question-item';
+    item.style.animationDelay=(i*0.05)+'s';
+    item.innerHTML='<div class="q-num">Pregunta '+p.numero+'</div>'
+      +'<div class="q-body">'+escapeHtml(p.pregunta)+'</div>'
+      +(p.elemento?'<span class="q-element">🔖 '+escapeHtml(p.elemento)+'</span>':'');
+    list.appendChild(item);
+  });
+  document.getElementById('questionsOutput').style.display='block';
+  document.getElementById('questionsOutput').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function escapeHtml(str){return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+function copyQuestions(){
+  const items=document.querySelectorAll('.question-item');
+  let text='PREGUNTAS DE PENSAMIENTO CRÍTICO PARA MI CASO\n(Basadas en la Mini-Guía de Paul y Elder)\n\n';
+  items.forEach((item,i)=>{
+    const q=item.querySelector('.q-body');const el=item.querySelector('.q-element');
+    text+=(i+1)+'. '+(q?q.textContent:'')+'\n';
+    if(el)text+='   ['+el.textContent.replace('🔖 ','')+  ']\n';
+    text+='\n';
+  });
+  navigator.clipboard.writeText(text).then(()=>{
+    const btn=document.querySelector('.btn-small');const orig=btn.textContent;
+    btn.textContent='✓ Copiado';setTimeout(()=>{btn.textContent=orig;},2000);
+  }).catch(()=>{showError('No se pudo copiar automáticamente. Selecciona el texto manualmente.');});
+}
+
+function resetAnalyzer(){
+  document.getElementById('casoText').value='';
+  attachedFiles=[];
+  document.getElementById('filePreview').innerHTML='';
+  document.getElementById('questionsOutput').style.display='none';
+  document.getElementById('errorBox').style.display='none';
+  document.getElementById('btnAnalyze').disabled=false;
+  document.getElementById('questionsList').innerHTML='';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
